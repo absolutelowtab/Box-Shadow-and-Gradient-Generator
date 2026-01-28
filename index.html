@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Генератор Box-Shadow и Градиентов</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #8A2BE2;
+            --secondary: #00D4FF;
+            --accent: #FF6B8B;
+            --dark: #0F172A;
+            --light: #F8FAFC;
+            --glass: rgba(255, 255, 255, 0.12);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .liquid-glass {
+            position: relative;
+            background: var(--glass);
+            backdrop-filter: blur(15px) saturate(180%);
+            -webkit-backdrop-filter: blur(15px) saturate(180%);
+            border-radius: 24px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .liquid-glass::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg,
+                    transparent 30%,
+                    rgba(255, 255, 255, 0.03) 50%,
+                    transparent 70%);
+            transform: rotate(30deg);
+            animation: liquidFlow 8s infinite linear;
+            z-index: -1;
+        }
+
+        @keyframes liquidFlow {
+            0% {
+                transform: rotate(30deg) translateX(-20%);
+            }
+
+            100% {
+                transform: rotate(30deg) translateX(20%);
+            }
+        }
+
+        @keyframes pulseGlow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 10px rgba(138, 43, 226, 0.5);
+            }
+
+            50% {
+                box-shadow: 0 0 25px rgba(138, 43, 226, 0.8);
+            }
+        }
+
+        .pulse {
+            animation: pulseGlow 2s infinite ease-in-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-up {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .gradient-animate {
+            background-size: 200% 200%;
+            animation: gradientShift 5s ease infinite;
+        }
+
+        .particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--primary), transparent);
+            opacity: 0.3;
+            filter: blur(20px);
+        }
+
+        .nav-tabs {
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-tabs .nav-link {
+            color: rgba(255, 255, 255, 0.7);
+            background: rgba(0, 0, 0, 0.2);
+            border: none;
+            border-radius: 12px 12px 0 0;
+            margin-right: 5px;
+            padding: 12px 24px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-tabs .nav-link:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-tabs .nav-link.active {
+            color: white;
+            background: rgba(138, 43, 226, 0.2);
+            border-bottom: 3px solid var(--primary);
+        }
+
+        .custom-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 10px;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            outline: none;
+        }
+
+        .custom-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(138, 43, 226, 0.5);
+            transition: all 0.2s;
+        }
+
+        .custom-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+            box-shadow: 0 0 15px rgba(138, 43, 226, 0.8);
+        }
+
+        .custom-slider::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            cursor: pointer;
+            border: none;
+        }
+
+        .form-check-input {
+            width: 50px;
+            height: 26px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border: none;
+        }
+
+        .form-check-input:checked {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            border-radius: 12px;
+            padding: 12px 24px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(138, 43, 226, 0.3);
+        }
+
+        .preview-container {
+            position: relative;
+            width: 100%;
+            height: 280px;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            background: #1E293B;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .preview-element {
+            width: 180px;
+            height: 180px;
+            background: #334155;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .preview-element i {
+            font-size: 3rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .code-output {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            position: relative;
+            border-left: 4px solid var(--primary);
+            margin-top: 20px;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .cheat-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .cheat-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(138, 43, 226, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .example-box {
+            width: 100px;
+            height: 100px;
+            margin: 10px auto;
+            background: #334155;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media (max-width: 768px) {
+            .preview-container {
+                height: 220px;
+            }
+
+            .preview-element {
+                width: 140px;
+                height: 140px;
+            }
+
+            .code-output {
+                font-size: 12px;
+                padding: 15px;
+            }
+
+            .nav-tabs .nav-link {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .preview-container {
+                height: 180px;
+            }
+
+            .preview-element {
+                width: 120px;
+                height: 120px;
+            }
+
+            .display-4 {
+                font-size: 2.2rem;
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                transform: translateX(-100%);
+            }
+
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        .shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .shimmer::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        footer {
+            margin-top: 50px;
+            padding: 30px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            line-height: 40px;
+            text-align: center;
+            margin: 0 5px;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .parallax-layer {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+
+        .layer-1 {
+            background: radial-gradient(circle at 20% 30%, rgba(138, 43, 226, 0.1) 0%, transparent 50%);
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .layer-2 {
+            background: radial-gradient(circle at 80% 70%, rgba(0, 212, 255, 0.1) 0%, transparent 50%);
+            animation: float 25s infinite ease-in-out reverse;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+
+            25% {
+                transform: translate(10px, 10px);
+            }
+
+            50% {
+                transform: translate(20px, -10px);
+            }
+
+            75% {
+                transform: translate(-10px, 20px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="particles-container" id="particles"></div>
+    <div class="parallax-layer layer-1"></div>
+    <div class="parallax-layer layer-2"></div>
+
+    <div class="container py-4">
+        <header class="text-center mb-5 animate-up" style="animation-delay: 0.2s;">
+            <h1 class="display-4 fw-bold mb-3 gradient-animate"
+                style="background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                <i class="fas fa-magic me-3"></i>Генератор Box-Shadow и Градиентов
+            </h1>
+            <p class="lead text-light opacity-75">Создавайте потрясающие эффекты с помощью современных CSS-свойств</p>
+        </header>
+
+        <div class="row justify-content-center mb-4 animate-up" style="animation-delay: 0.4s;">
+            <div class="col-lg-10">
+                <ul class="nav nav-tabs justify-content-center" id="myTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="shadow-tab" data-bs-toggle="tab" data-bs-target="#shadow"
+                            type="button" role="tab">
+                            <i class="fas fa-box me-2"></i>Box-Shadow
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="gradient-tab" data-bs-toggle="tab" data-bs-target="#gradient"
+                            type="button" role="tab">
+                            <i class="fas fa-fill-drip me-2"></i>Градиенты
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="cheatsheet-tab" data-bs-toggle="tab" data-bs-target="#cheatsheet"
+                            type="button" role="tab">
+                            <i class="fas fa-book me-2"></i>Шпаргалка
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="tab-content" id="myTabContent">
+            <div class="tab-pane fade show active" id="shadow" role="tabpanel">
+                <div class="row justify-content-center animate-up" style="animation-delay: 0.6s;">
+                    <div class="col-lg-10">
+                        <div class="row">
+                            <div class="col-lg-6 mb-4">
+                                <div class="liquid-glass p-4 h-100">
+                                    <h3 class="mb-4 d-flex align-items-center">
+                                        <i class="fas fa-sliders-h me-3"></i>Настройки тени
+                                    </h3>
+
+                                    <div class="mb-4">
+                                        <label for="shadowX" class="form-label d-flex justify-content-between">
+                                            <span>Смещение по X</span>
+                                            <span class="fw-bold" id="shadowXValue">5px</span>
+                                        </label>
+                                        <input type="range" class="form-range custom-slider" id="shadowX" min="-50"
+                                            max="50" value="5">
+                                    </div>
+
+                                    <div class="mb-4">
+                                        <label for="shadowY" class="form-label d-flex justify-content-between">
+                                            <span>Смещение по Y</span>
+                                            <span class="fw-bold" id="shadowYValue">5px</span>
+                                        </label>
+                                        <input type="range" class="form-range custom-slider" id="shadowY" min="-50"
+                                            max="50" value="5">
+                                    </div>
+
+                                    <div class="mb-4">
+                                        <label for="shadowBlur" class="form-label d-flex justify-content-between">
+                                            <span>Размытие</span>
+                                            <span class="fw-bold" id="shadowBlurValue">15px</span>
+                                        </label>
+                                        <input type="range" class="form-range custom-slider" id="shadowBlur" min="0"
+                                            max="100" value="15">
+                                    </div>
+
+                                    <div class="mb-4">
+                                        <label for="shadowSpread" class="form-label d-flex justify-content-between">
+                                            <span>Растяжение</span>
+                                            <span class="fw-bold" id="shadowSpreadValue">0px</span>
+                                        </label>
+                                        <input type="range" class="form-range custom-slider" id="shadowSpread" min="-50"
+                                            max="50" value="0">
+                                    </div>
+
+                                    <div class="row mb-4">
+                                        <div class="col-md-8">
+                                            <label for="shadowColor" class="form-label">Цвет тени</label>
+                                            <input type="color" class="form-control form-control-color w-100"
+                                                id="shadowColor" value="#000000" style="height: 45px;">
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label for="shadowOpacity" class="form-label">Прозрачность</label>
+                                            <input type="range" class="form-range custom-slider" id="shadowOpacity"
+                                                min="0" max="1" step="0.05" value="0.2">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-check form-switch mb-4 d-flex align-items-center">
+                                        <input class="form-check-input me-3" type="checkbox" id="insetShadow">
+                                        <label class="form-check-label" for="insetShadow">Внутренняя тень
+                                            (inset)</label>
+                                    </div>
+
+                                    <div class="d-grid gap-2">
+                                        <button class="btn btn-primary" id="resetShadow">
+                                            <i class="fas fa-redo me-2"></i>Сбросить настройки
+                                        </button>
+                                        <button class="btn btn-outline-light" id="randomShadow">
+                                            <i class="fas fa-random me-2"></i>Случайная тень
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-6 mb-4">
+                                <div class="liquid-glass p-4 h-100">
+                                    <h3 class="mb-4 d-flex align-items-center">
+                                        <i class="fas fa-eye me-3"></i>Предпросмотр и код
+                                    </h3>
+
+                                    <div class="preview-container shimmer">
+                                        <div class="preview-element pulse" id="shadowPreview">
+                                            <i class="fas fa-box"></i>
+                                        </div>
+                                    </div>
+
+                                    <div class="code-output">
+                                        <button class="copy-btn" id="copyShadowCode">
+                                            <i class="far fa-copy me-2"></i>
+                                        </button>
+                                        <code id="shadowCode">box-shadow: 5px 5px 15px 0px rgba(0, 0, 0, 0.2);</code>
+                                    </div>
+
+                                    <div class="alert alert-dark mt-3 border-0">
+                                        <i class="fas fa-lightbulb me-2"></i>Используйте ползунки для изменения
+                                        параметров тени. Код обновляется автоматически.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="gradient" role="tabpanel">
+                <div class="row justify-content-center animate-up" style="animation-delay: 0.6s;">
+                    <div class="col-lg-10">
+                        <div class="row">
+                            <div class="col-lg-6 mb-4">
+                                <div class="liquid-glass p-4 h-100">
+                                    <h3 class="mb-4 d-flex align-items-center">
+                                        <i class="fas fa-palette me-3"></i>Настройки градиента
+                                    </h3>
+
+                                    <div class="mb-4">
+                                        <label for="gradientType" class="form-label">Тип градиента</label>
+                                        <select class="form-select bg-dark text-light border-dark" id="gradientType">
+                                            <option value="linear">Линейный (linear-gradient)</option>
+                                            <option value="radial">Радиальный (radial-gradient)</option>
+                                            <option value="conic">Конический (conic-gradient)</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="mb-4" id="linearControls">
+                                        <label for="gradientAngle" class="form-label d-flex justify-content-between">
+                                            <span>Угол градиента</span>
+                                            <span class="fw-bold" id="gradientAngleValue">90deg</span>
+                                        </label>
+                                        <input type="range" class="form-range custom-slider" id="gradientAngle" min="0"
+                                            max="360" value="90">
+                                    </div>
+
+                                    <div class="mb-4">
+                                        <label class="form-label">Цвета градиента</label>
+                                        <div class="row g-3 mb-3">
+                                            <div class="col-6">
+                                                <input type="color" class="form-control form-control-color w-100"
+                                                    id="gradientColor1" value="#8A2BE2" style="height: 45px;">
+                                                <div class="text-center mt-1 small">Цвет 1</div>
+                                            </div>
+                                            <div class="col-6">
+                                                <input type="color" class="form-control form-control-color w-100"
+                                                    id="gradientColor2" value="#00D4FF" style="height: 45px;">
+                                                <div class="text-center mt-1 small">Цвет 2</div>
+                                            </div>
+                                            <div class="col-6">
+                                                <input type="color" class="form-control form-control-color w-100"
+                                                    id="gradientColor3" value="#FF6B8B" style="height: 45px;">
+                                                <div class="text-center mt-1 small">Цвет 3</div>
+                                            </div>
+                                            <div class="col-6">
+                                                <input type="color" class="form-control form-control-color w-100"
+                                                    id="gradientColor4" value="#00FFAA" style="height: 45px;">
+                                                <div class="text-center mt-1 small">Цвет 4</div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-6">
+                                                <div class="form-check form-switch">
+                                                    <input class="form-check-input" type="checkbox" id="useThirdColor">
+                                                    <label class="form-check-label" for="useThirdColor">Исп. цвет
+                                                        3</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="form-check form-switch">
+                                                    <input class="form-check-input" type="checkbox" id="useFourthColor">
+                                                    <label class="form-check-label" for="useFourthColor">Исп. цвет
+                                                        4</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="d-grid gap-2">
+                                        <button class="btn btn-primary" id="randomGradient">
+                                            <i class="fas fa-random me-2"></i>Случайный градиент
+                                        </button>
+                                        <button class="btn btn-outline-light" id="resetGradient">
+                                            <i class="fas fa-redo me-2"></i>Сбросить настройки
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-6 mb-4">
+                                <div class="liquid-glass p-4 h-100">
+                                    <h3 class="mb-4 d-flex align-items-center">
+                                        <i class="fas fa-eye me-3"></i>Предпросмотр и код
+                                    </h3>
+
+                                    <div class="preview-container shimmer">
+                                        <div class="preview-element gradient-animate" id="gradientPreview"
+                                            style="background: linear-gradient(90deg, #8A2BE2, #00D4FF);">
+                                            <i class="fas fa-fill-drip text-white"></i>
+                                        </div>
+                                    </div>
+
+                                    <div class="code-output">
+                                        <button class="copy-btn" id="copyGradientCode">
+                                            <i class="far fa-copy me-2"></i>
+                                        </button>
+                                        <code
+                                            id="gradientCode">background: linear-gradient(90deg, #8A2BE2, #00D4FF);</code>
+                                    </div>
+
+                                    <div class="alert alert-dark mt-3 border-0">
+                                        <i class="fas fa-lightbulb me-2"></i>Измените тип градиента и цвета для создания
+                                        уникальных градиентов.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="cheatsheet" role="tabpanel">
+                <div class="row justify-content-center animate-up" style="animation-delay: 0.6s;">
+                    <div class="col-lg-10">
+                        <div class="liquid-glass p-4">
+                            <h2 class="text-center mb-4 d-flex align-items-center justify-content-center">
+                                <i class="fas fa-book me-3"></i>Шпаргалка по Box-Shadow и Градиентам
+                            </h2>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <div class="cheat-item liquid-glass">
+                                        <h4 class="mb-3 d-flex align-items-center">
+                                            <i class="fas fa-box me-3"></i>Box-Shadow
+                                        </h4>
+                                        <p class="text-light opacity-75 mb-3">Свойство <code
+                                                class="text-primary">box-shadow</code> добавляет тень к элементам.</p>
+
+                                        <h5 class="mt-4 mb-3">Синтаксис:</h5>
+                                        <div class="bg-dark p-3 rounded mb-3">
+                                            <code
+                                                class="text-light">box-shadow: [смещение X] [смещение Y] [размытие] [растяжение] [цвет] [inset];</code>
+                                        </div>
+
+                                        <h5 class="mt-4 mb-3">Параметры:</h5>
+                                        <ul class="list-unstyled">
+                                            <li class="mb-2"><strong class="text-primary">смещение X</strong> -
+                                                горизонтальное смещение (отрицательное значение смещает влево)</li>
+                                            <li class="mb-2"><strong class="text-primary">смещение Y</strong> -
+                                                вертикальное смещение (отрицательное значение смещает вверх)</li>
+                                            <li class="mb-2"><strong class="text-primary">размытие</strong> - радиус
+                                                размытия тени (чем больше, тем размытее)</li>
+                                            <li class="mb-2"><strong class="text-primary">растяжение</strong> - размер
+                                                тени (положительное значение увеличивает, отрицательное уменьшает)</li>
+                                            <li class="mb-2"><strong class="text-primary">цвет</strong> - цвет тени
+                                                (можно использовать rgba для прозрачности)</li>
+                                            <li class="mb-2"><strong class="text-primary">inset</strong> - делает тень
+                                                внутренней (необязательный параметр)</li>
+                                        </ul>
+
+                                        <h5 class="mt-4 mb-3">Примеры:</h5>
+
+                                        <div class="row g-3">
+                                            <div class="col-6">
+                                                <div class="example-box"
+                                                    style="box-shadow: 3px 3px 5px rgba(0,0,0,0.3);"></div>
+                                                <div class="bg-dark p-2 rounded mt-2 small">
+                                                    <code>box-shadow: 3px 3px 5px rgba(0,0,0,0.3);</code>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="example-box"
+                                                    style="box-shadow: 0 10px 20px rgba(0,0,0,0.2);"></div>
+                                                <div class="bg-dark p-2 rounded mt-2 small">
+                                                    <code>box-shadow: 0 10px 20px rgba(0,0,0,0.2);</code>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="example-box"
+                                                    style="box-shadow: inset 0 0 10px rgba(0,0,0,0.5);"></div>
+                                                <div class="bg-dark p-2 rounded mt-2 small">
+                                                    <code>box-shadow: inset 0 0 10px rgba(0,0,0,0.5);</code>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="example-box"
+                                                    style="box-shadow: 0 5px 15px rgba(255,0,0,0.5);"></div>
+                                                <div class="bg-dark p-2 rounded mt-2 small">
+                                                    <code>box-shadow: 0 5px 15px rgba(255,0,0,0.5);</code>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="alert alert-dark border-0 mt-4">
+                                            <i class="fas fa-tip me-2"></i><strong>Совет:</strong> Можно добавлять
+                                            несколько теней через запятую для создания сложных эффектов.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6 mb-4">
+                                    <div class="cheat-item liquid-glass">
+                                        <h4 class="mb-3 d-flex align-items-center">
+                                            <i class="fas fa-fill-drip me-3"></i>Градиенты
+                                        </h4>
+                                        <p class="text-light opacity-75 mb-3">Градиенты создают плавные переходы между
+                                            двумя или более цветами.</p>
+
+                                        <h5 class="mt-4 mb-3">Типы градиентов:</h5>
+                                        <ul class="list-unstyled">
+                                            <li class="mb-2"><strong class="text-primary">linear-gradient()</strong> -
+                                                линейный градиент</li>
+                                            <li class="mb-2"><strong class="text-primary">radial-gradient()</strong> -
+                                                радиальный градиент</li>
+                                            <li class="mb-2"><strong class="text-primary">conic-gradient()</strong> -
+                                                конический градиент</li>
+                                        </ul>
+
+                                        <h5 class="mt-4 mb-3">Синтаксис линейного градиента:</h5>
+                                        <div class="bg-dark p-3 rounded mb-3">
+                                            <code
+                                                class="text-light">background: linear-gradient([угол], [цвет1], [цвет2], ...);</code>
+                                        </div>
+
+                                        <h5 class="mt-4 mb-3">Примеры:</h5>
+
+                                        <div class="mb-3">
+                                            <div class="p-3 rounded mb-2"
+                                                style="background: linear-gradient(90deg, #ff0000, #0000ff); height: 40px;">
+                                            </div>
+                                            <div class="bg-dark p-2 rounded small">
+                                                <code>linear-gradient(90deg, red, blue)</code>
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <div class="p-3 rounded mb-2"
+                                                style="background: radial-gradient(circle, #ff0000, #0000ff); height: 40px;">
+                                            </div>
+                                            <div class="bg-dark p-2 rounded small">
+                                                <code>radial-gradient(circle, red, blue)</code>
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <div class="p-3 rounded mb-2"
+                                                style="background: conic-gradient(red, yellow, green, blue); height: 40px;">
+                                            </div>
+                                            <div class="bg-dark p-2 rounded small">
+                                                <code>conic-gradient(red, yellow, green, blue)</code>
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <div class="p-3 rounded mb-2"
+                                                style="background: linear-gradient(45deg, #6a11cb, #2575fc); height: 40px;">
+                                            </div>
+                                            <div class="bg-dark p-2 rounded small">
+                                                <code>linear-gradient(45deg, #6a11cb, #2575fc)</code>
+                                            </div>
+                                        </div>
+
+                                        <h5 class="mt-4 mb-3">Полезные советы:</h5>
+                                        <ul class="list-unstyled">
+                                            <li class="mb-2"><i
+                                                    class="fas fa-check-circle text-success me-2"></i>Используйте
+                                                градиенты для фонов, кнопок и декоративных элементов</li>
+                                            <li class="mb-2"><i
+                                                    class="fas fa-check-circle text-success me-2"></i>Экспериментируйте
+                                                с прозрачностью (rgba)</li>
+                                            <li class="mb-2"><i
+                                                    class="fas fa-check-circle text-success me-2"></i>Градиенты хорошо
+                                                сочетаются с тенями для создания глубины</li>
+                                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Можно
+                                                задавать позиции цветов в процентах:
+                                                <code>linear-gradient(red 0%, blue 50%, green 100%)</code></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="text-center mt-4">
+                                <p class="mb-0 opacity-75">Используйте генераторы выше, чтобы создать свои уникальные
+                                    стили и скопировать готовый CSS код!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="text-center animate-up" style="animation-delay: 0.8s;">
+            <div class="liquid-glass p-4">
+                <div class="social-icons mb-3">
+                    <a href="https://github.com/absolutelowtab"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-codepen"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-discord"></i></a>
+                </div>
+                <p class="mb-0 opacity-75">Генератор Box-Shadow и Градиентов &copy; 2026</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Создаем частицы для фона
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const particleCount = window.innerWidth < 768 ? 15 : 30;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+
+                // Случайный размер и позиция
+                const size = Math.random() * 200 + 50;
+                const x = Math.random() * 100;
+                const y = Math.random() * 100;
+                const duration = Math.random() * 30 + 20;
+                const delay = Math.random() * 10;
+
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${x}%`;
+                particle.style.top = `${y}%`;
+                particle.style.animation = `float ${duration}s infinite ease-in-out ${delay}s`;
+
+                container.appendChild(particle);
+            }
+        }
+
+        // Обновление значений ползунков Box-Shadow
+        const shadowX = document.getElementById('shadowX');
+        const shadowY = document.getElementById('shadowY');
+        const shadowBlur = document.getElementById('shadowBlur');
+        const shadowSpread = document.getElementById('shadowSpread');
+        const shadowColor = document.getElementById('shadowColor');
+        const shadowOpacity = document.getElementById('shadowOpacity');
+        const insetShadow = document.getElementById('insetShadow');
+        const shadowPreview = document.getElementById('shadowPreview');
+        const shadowCode = document.getElementById('shadowCode');
+        const copyShadowBtn = document.getElementById('copyShadowCode');
+        const resetShadowBtn = document.getElementById('resetShadow');
+        const randomShadowBtn = document.getElementById('randomShadow');
+
+        // Значения по умолчанию
+        const defaultShadowValues = {
+            x: 5,
+            y: 5,
+            blur: 15,
+            spread: 0,
+            color: '#000000',
+            opacity: 0.2,
+            inset: false
+        };
+
+        // Функция обновления предпросмотра и кода тени
+        function updateShadow() {
+            const x = shadowX.value;
+            const y = shadowY.value;
+            const blur = shadowBlur.value;
+            const spread = shadowSpread.value;
+            const color = shadowColor.value;
+            const opacity = shadowOpacity.value;
+            const inset = insetShadow.checked;
+
+            // Преобразуем hex в rgba с прозрачностью
+            const hexToRgb = (hex) => {
+                const r = parseInt(hex.slice(1, 3), 16);
+                const g = parseInt(hex.slice(3, 5), 16);
+                const b = parseInt(hex.slice(5, 7), 16);
+                return `${r}, ${g}, ${b}`;
+            };
+
+            const rgbaColor = `rgba(${hexToRgb(color)}, ${opacity})`;
+            const insetText = inset ? 'inset ' : '';
+
+            // Применяем тень к элементу предпросмотра
+            shadowPreview.style.boxShadow = `${insetText}${x}px ${y}px ${blur}px ${spread}px ${rgbaColor}`;
+
+            // Обновляем код
+            shadowCode.textContent = `box-shadow: ${insetText}${x}px ${y}px ${blur}px ${spread}px ${rgbaColor};`;
+
+            // Обновляем значения в интерфейсе
+            document.getElementById('shadowXValue').textContent = `${x}px`;
+            document.getElementById('shadowYValue').textContent = `${y}px`;
+            document.getElementById('shadowBlurValue').textContent = `${blur}px`;
+            document.getElementById('shadowSpreadValue').textContent = `${spread}px`;
+        }
+
+        // Функция генерации случайной тени
+        function generateRandomShadow() {
+            const randomX = Math.floor(Math.random() * 30) - 15;
+            const randomY = Math.floor(Math.random() * 30) - 15;
+            const randomBlur = Math.floor(Math.random() * 30);
+            const randomSpread = Math.floor(Math.random() * 20) - 10;
+
+            // Генерация случайного цвета
+            const randomColor = '#' + Math.floor(Math.random() * 16777215).toString(16);
+            const randomOpacity = (Math.random() * 0.5 + 0.1).toFixed(2);
+            const randomInset = Math.random() > 0.7;
+
+            shadowX.value = randomX;
+            shadowY.value = randomY;
+            shadowBlur.value = randomBlur;
+            shadowSpread.value = randomSpread;
+            shadowColor.value = randomColor;
+            shadowOpacity.value = randomOpacity;
+            insetShadow.checked = randomInset;
+
+            updateShadow();
+        }
+
+        // Добавляем обработчики событий
+        shadowX.addEventListener('input', updateShadow);
+        shadowY.addEventListener('input', updateShadow);
+        shadowBlur.addEventListener('input', updateShadow);
+        shadowSpread.addEventListener('input', updateShadow);
+        shadowColor.addEventListener('input', updateShadow);
+        shadowOpacity.addEventListener('input', updateShadow);
+        insetShadow.addEventListener('change', updateShadow);
+
+        // Копирование кода тени
+        copyShadowBtn.addEventListener('click', () => {
+            navigator.clipboard.writeText(shadowCode.textContent).then(() => {
+                const originalIcon = copyShadowBtn.innerHTML;
+                copyShadowBtn.innerHTML = '<i class="fas fa-check me-2"></i>Скопировано!';
+                copyShadowBtn.classList.add('btn-success');
+                copyShadowBtn.classList.remove('copy-btn');
+
+                setTimeout(() => {
+                    copyShadowBtn.innerHTML = originalIcon;
+                    copyShadowBtn.classList.remove('btn-success');
+                    copyShadowBtn.classList.add('copy-btn');
+                }, 2000);
+            });
+        });
+
+        // Сброс настроек тени
+        resetShadowBtn.addEventListener('click', () => {
+            shadowX.value = defaultShadowValues.x;
+            shadowY.value = defaultShadowValues.y;
+            shadowBlur.value = defaultShadowValues.blur;
+            shadowSpread.value = defaultShadowValues.spread;
+            shadowColor.value = defaultShadowValues.color;
+            shadowOpacity.value = defaultShadowValues.opacity;
+            insetShadow.checked = defaultShadowValues.inset;
+            updateShadow();
+        });
+
+        // Генерация случайной тени
+        randomShadowBtn.addEventListener('click', generateRandomShadow);
+
+        // Градиенты
+        const gradientType = document.getElementById('gradientType');
+        const gradientAngle = document.getElementById('gradientAngle');
+        const gradientColor1 = document.getElementById('gradientColor1');
+        const gradientColor2 = document.getElementById('gradientColor2');
+        const gradientColor3 = document.getElementById('gradientColor3');
+        const gradientColor4 = document.getElementById('gradientColor4');
+        const useThirdColor = document.getElementById('useThirdColor');
+        const useFourthColor = document.getElementById('useFourthColor');
+        const gradientPreview = document.getElementById('gradientPreview');
+        const gradientCode = document.getElementById('gradientCode');
+        const copyGradientBtn = document.getElementById('copyGradientCode');
+        const randomGradientBtn = document.getElementById('randomGradient');
+        const resetGradientBtn = document.getElementById('resetGradient');
+        const linearControls = document.getElementById('linearControls');
+
+        // Значения по умолчанию
+        const defaultGradientValues = {
+            type: 'linear',
+            angle: 90,
+            color1: '#8A2BE2',
+            color2: '#00D4FF',
+            color3: '#FF6B8B',
+            color4: '#00FFAA',
+            useThird: false,
+            useFourth: false
+        };
+
+        // Функция генерации случайного цвета
+        function getRandomColor() {
+            const letters = '0123456789ABCDEF';
+            let color = '#';
+            for (let i = 0; i < 6; i++) {
+                color += letters[Math.floor(Math.random() * 16)];
+            }
+            return color;
+        }
+
+        // Функция обновления предпросмотра и кода градиента
+        function updateGradient() {
+            const type = gradientType.value;
+            const angle = gradientAngle.value;
+            const color1 = gradientColor1.value;
+            const color2 = gradientColor2.value;
+            const color3 = useThirdColor.checked ? gradientColor3.value : null;
+            const color4 = useFourthColor.checked ? gradientColor4.value : null;
+
+            let gradientCss = '';
+            let gradientValue = '';
+
+            // Собираем массив цветов
+            const colors = [color1, color2];
+            if (color3) colors.push(color3);
+            if (color4) colors.push(color4);
+
+            // Формируем градиент в зависимости от типа
+            switch (type) {
+                case 'linear':
+                    gradientCss = `linear-gradient(${angle}deg, ${colors.join(', ')})`;
+                    gradientValue = `background: ${gradientCss};`;
+                    break;
+                case 'radial':
+                    gradientCss = `radial-gradient(circle, ${colors.join(', ')})`;
+                    gradientValue = `background: ${gradientCss};`;
+                    break;
+                case 'conic':
+                    gradientCss = `conic-gradient(from ${angle}deg, ${colors.join(', ')})`;
+                    gradientValue = `background: ${gradientCss};`;
+                    break;
+            }
+
+            // Применяем градиент к элементу предпросмотра
+            gradientPreview.style.background = gradientCss;
+
+            // Обновляем код
+            gradientCode.textContent = gradientValue;
+
+            // Обновляем значения в интерфейсе
+            document.getElementById('gradientAngleValue').textContent = `${angle}deg`;
+
+            // Показываем/скрываем элементы управления для угла
+            if (type === 'linear' || type === 'conic') {
+                linearControls.style.display = 'block';
+            } else {
+                linearControls.style.display = 'none';
+            }
+        }
+
+        // Функция генерации случайного градиента
+        function generateRandomGradient() {
+            // Случайный тип градиента
+            const types = ['linear', 'radial', 'conic'];
+            const randomType = types[Math.floor(Math.random() * types.length)];
+            gradientType.value = randomType;
+
+            // Случайный угол
+            gradientAngle.value = Math.floor(Math.random() * 360);
+
+            // Случайные цвета
+            gradientColor1.value = getRandomColor();
+            gradientColor2.value = getRandomColor();
+
+            // Случайно включаем дополнительные цвета
+            useThirdColor.checked = Math.random() > 0.5;
+            useFourthColor.checked = Math.random() > 0.7;
+
+            if (useThirdColor.checked) gradientColor3.value = getRandomColor();
+            if (useFourthColor.checked) gradientColor4.value = getRandomColor();
+
+            updateGradient();
+        }
+
+        // Добавляем обработчики событий
+        gradientType.addEventListener('change', updateGradient);
+        gradientAngle.addEventListener('input', updateGradient);
+        gradientColor1.addEventListener('input', updateGradient);
+        gradientColor2.addEventListener('input', updateGradient);
+        gradientColor3.addEventListener('input', updateGradient);
+        gradientColor4.addEventListener('input', updateGradient);
+        useThirdColor.addEventListener('change', updateGradient);
+        useFourthColor.addEventListener('change', updateGradient);
+
+        // Копирование кода градиента
+        copyGradientBtn.addEventListener('click', () => {
+            navigator.clipboard.writeText(gradientCode.textContent).then(() => {
+                const originalIcon = copyGradientBtn.innerHTML;
+                copyGradientBtn.innerHTML = '<i class="fas fa-check me-2"></i>Скопировано!';
+                copyGradientBtn.classList.add('btn-success');
+                copyGradientBtn.classList.remove('copy-btn');
+
+                setTimeout(() => {
+                    copyGradientBtn.innerHTML = originalIcon;
+                    copyGradientBtn.classList.remove('btn-success');
+                    copyGradientBtn.classList.add('copy-btn');
+                }, 2000);
+            });
+        });
+
+        // Генерация случайного градиента
+        randomGradientBtn.addEventListener('click', generateRandomGradient);
+
+        // Сброс настроек градиента
+        resetGradientBtn.addEventListener('click', () => {
+            gradientType.value = defaultGradientValues.type;
+            gradientAngle.value = defaultGradientValues.angle;
+            gradientColor1.value = defaultGradientValues.color1;
+            gradientColor2.value = defaultGradientValues.color2;
+            gradientColor3.value = defaultGradientValues.color3;
+            gradientColor4.value = defaultGradientValues.color4;
+            useThirdColor.checked = defaultGradientValues.useThird;
+            useFourthColor.checked = defaultGradientValues.useFourth;
+            updateGradient();
+        });
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', () => {
+            // Создаем частицы фона
+            createParticles();
+
+            // Инициализируем генераторы
+            updateShadow();
+            updateGradient();
+
+            // Добавляем анимацию для элементов при скролле
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-up');
+                    }
+                });
+            }, observerOptions);
+
+            // Наблюдаем за элементами для анимации
+            document.querySelectorAll('.liquid-glass').forEach(el => {
+                observer.observe(el);
+            });
+
+            // Анимация переключения вкладок
+            const tabLinks = document.querySelectorAll('[data-bs-toggle="tab"]');
+            tabLinks.forEach(link => {
+                link.addEventListener('shown.bs.tab', () => {
+                    const activePane = document.querySelector('.tab-pane.active');
+                    activePane.classList.add('animate-up');
+
+                    // Удаляем класс анимации после завершения
+                    setTimeout(() => {
+                        activePane.classList.remove('animate-up');
+                    }, 1000);
+                });
+            });
+        });
+
+        // Обработка изменения размера окна
+        window.addEventListener('resize', () => {
+            // Пересоздаем частицы при изменении размера окна
+            document.getElementById('particles').innerHTML = '';
+            createParticles();
+        });
+    </script>
+</body>
+
+</html>
